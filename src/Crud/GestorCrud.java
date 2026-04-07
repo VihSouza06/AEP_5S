@@ -2,21 +2,21 @@ package Crud;
 
 import java.util.Scanner;
 
-public class ServidorCrud {
+public class GestorCrud {
 
-    public static void menuServidor(Scanner scanner){
-        int opcaoServidor;
+    public static void menuGestor(Scanner scanner){
+        int opcaoGestor;
 
         do{
-            System.out.println("------MENU SERVIDOR-------");
+            System.out.println("------MENU GESTOR-------");
             System.out.println("1. ");
             System.out.println("2. ");
             System.out.println("0. Sair");
             System.out.printf("Escolha uma opcao: ");
 
-            opcaoServidor = Integer.parseInt(scanner.nextLine());
+            opcaoGestor = Integer.parseInt(scanner.nextLine());
 
-            switch(opcaoServidor){
+            switch(opcaoGestor){
                 case 1:
                     System.out.println("1. ");
                 case 2:
@@ -24,8 +24,7 @@ public class ServidorCrud {
                 case 0: System.out.println("Voltando ao menu principal...");
                 default: System.out.println("Opção inválida! Tente novamente.");
             }
-
-        } while (opcaoServidor != 0);
+        } while (opcaoGestor != 0);
 
     }
 }

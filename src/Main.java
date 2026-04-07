@@ -1,5 +1,5 @@
 import Crud.CidadaoCrud;
-import Crud.ServidorCrud;
+import Crud.GestorCrud;
 
 import java.util.Scanner;
 
@@ -11,7 +11,7 @@ public class Main {
         while (opcaoMenu != 0){
             System.out.println("------ MENU ------");
             System.out.println("1. Sou Cidadão");
-            System.out.println("2. Sou Servidor");
+            System.out.println("2. Sou Gestor");
             System.out.println("0. Sair");
             System.out.print("Escolha uma opção: ");
 
@@ -26,7 +26,7 @@ public class Main {
                 case 1:
                     CidadaoCrud.menuCidadao(scanner);
                 case 2:
-                    ServidorCrud.menuServidor(scanner);
+                    GestorCrud.menuGestor(scanner);
                 case 0:
                     System.out.println("Voltando ao menu principal...");
                 default:
