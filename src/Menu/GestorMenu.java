@@ -15,7 +15,7 @@ public class GestorMenu {
         int opcaoGestor = -1;
 
         while (opcaoGestor != 0) {
-            System.out.println("\n------ MENU GESTOR ------");
+            System.out.println("\n------ PORTAL GESTOR ------");
             System.out.println("1. Listar Todas as Demandas");
             System.out.println("2. Atualizar Status de Demanda");
             System.out.println("0. Voltar");
@@ -24,7 +24,7 @@ public class GestorMenu {
             try {
                 opcaoGestor = Integer.parseInt(scanner.nextLine());
             } catch (NumberFormatException e) {
-                System.out.println("Entrada inválida.");
+                System.out.println("Por favor, digite um número válido.");
                 continue;
             }
 
@@ -39,42 +39,45 @@ public class GestorMenu {
                     System.out.println("Voltando ao menu principal...");
                     break;
                 default:
-                    System.out.println("Opção inválida!");
+                    System.out.println("Opção inválida! Tente novamente.");
                     break;
             }
         }
     }
 
     private static void listarDemandas(Scanner scanner, SolicitacaoService servico) {
-        System.out.println("\n--- OPÇÕES DE LISTAGEM ---");
-        System.out.println("1. Listar Todas");
+        System.out.println("\n------ LISTAR DEMANDAS ------");
+        System.out.println("1. Listar Todas as Demandas");
         System.out.println("2. Filtrar por Prioridade (ALTA, MEDIA, BAIXA)");
         System.out.println("3. Filtrar por Categoria");
         System.out.println("4. Filtrar por Bairro");
         System.out.print("Escolha: ");
 
-        int opcao = Integer.parseInt(scanner.nextLine());
-        List<Solicitacao> lista;
+        int opcaoListar = Integer.parseInt(scanner.nextLine());
+        List<Solicitacao> listaDemandas;
 
-        switch (opcao) {
+        switch (opcaoListar) {
             case 2:
                 System.out.print("Digite a Prioridade: ");
-                lista = servico.listarComFiltros(Prioridade.valueOf(scanner.nextLine().toUpperCase()), null, null);
+                listaDemandas = servico.listarComFiltros
+                        (Prioridade.valueOf(scanner.nextLine().toUpperCase()), null, null);
                 break;
             case 3:
                 System.out.print("Digite a Categoria: ");
-                lista = servico.listarComFiltros(null, Categoria.valueOf(scanner.nextLine().toUpperCase()), null);
+                listaDemandas = servico.listarComFiltros
+                        (null, Categoria.valueOf(scanner.nextLine().toUpperCase()), null);
                 break;
             case 4:
                 System.out.print("Digite o Bairro: ");
-                lista = servico.listarComFiltros(null, null, scanner.nextLine());
+                listaDemandas = servico.listarComFiltros
+                        (null, null, scanner.nextLine());
                 break;
             default:
-                lista = new ArrayList<>(servico.listarTodas());
+                listaDemandas = new ArrayList<>(servico.listarTodas());
                 break;
         }
 
-        for (Solicitacao s : lista) {
+        for (Solicitacao s : listaDemandas) {
             System.out.println("------------------------------");
             System.out.println(s);
         }
@@ -85,20 +88,21 @@ public class GestorMenu {
         String numProtocolo = scanner.nextLine();
 
         servico.buscarPorProtocolo(numProtocolo).ifPresentOrElse(sol -> {
-            System.out.println("\n--- ATUALIZANDO DEMANDA ---");
+            System.out.println("\n------ ATUALIZANDO DEMANDA ------");
             System.out.println("Status atual: " + sol.getStatus());
             System.out.println("Prioridade atual: " + sol.getPrioridade());
 
             try {
                 // Atualização de Status
-                System.out.println("\nNovos status disponíveis:");
+                System.out.println("\nStatus disponíveis:");
                 Status[] statuses = Status.values();
                 for (int i = 0; i < statuses.length; i++) {
                     System.out.printf("%d. %s\n", i + 1, statuses[i]);
                 }
-                System.out.print("Selecione o novo status: ");
-                int stIdx = Integer.parseInt(scanner.nextLine()) - 1;
-                Status novoSt = statuses[stIdx];
+
+                System.out.print("Selecione o status: ");
+                int idxStatus = Integer.parseInt(scanner.nextLine()) - 1;
+                Status novoStatus = statuses[idxStatus];
 
                 // Atualização de Prioridade
                 System.out.println("\nPrioridades disponíveis:");
@@ -106,17 +110,17 @@ public class GestorMenu {
                 for (int i = 0; i < prioridades.length; i++) {
                     System.out.printf("%d. %s\n", i + 1, prioridades[i]);
                 }
-                System.out.print("Selecione a nova prioridade: ");
-                int prIdx = Integer.parseInt(scanner.nextLine()) - 1;
-                sol.setPrioridade(prioridades[prIdx]);
+                System.out.print("Selecione a prioridade: ");
+                int idxPrioridades = Integer.parseInt(scanner.nextLine()) - 1;
+                sol.setPrioridade(prioridades[idxPrioridades]);
 
                 //Adicionar Comentario
-                System.out.print("\nSeu nome (Servidor): ");
+                System.out.print("\nInsira seu nome: ");
                 String responsavel = scanner.nextLine();
-                System.out.print("Comentário/Justificativa: ");
+                System.out.print("Insira o comentário: ");
                 String comentario = scanner.nextLine();
 
-                sol.atualizarStatus(novoSt, responsavel, comentario);
+                sol.atualizarStatus(novoStatus, responsavel, comentario);
                 System.out.println("\nDEMANDA ATUALIZADA COM SUCESSO!");
             } catch (Exception e) {
                 System.out.println("Erro ao atualizar: " + e.getMessage());

@@ -11,7 +11,7 @@ public class MenuPrincipal {
         int opcaoMenu = -1;
 
         while (opcaoMenu != 0) {
-            System.out.println("\n------ MENU PRINCIPAL -------");
+            System.out.println("\n------ PROTOCOLA -------");
             System.out.println("1. Sou Cidadão");
             System.out.println("2. Sou Gestor");
             System.out.println("0. Sair");

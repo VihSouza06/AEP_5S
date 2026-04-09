@@ -14,20 +14,20 @@ public class SolicitacaoService {
     public String criarSolicitacao(Categoria categoria, String descricao,
                                    String local, Usuario usuario) {
         String protocolo = UUID.randomUUID().toString().substring(0, 8).toUpperCase();
-        Solicitacao s = new Solicitacao(protocolo, categoria, descricao, local, usuario);
-        solicitacoes.put(protocolo, s);
+        Solicitacao solicitacao = new Solicitacao(protocolo, categoria, descricao, local, usuario);
+        solicitacoes.put(protocolo, solicitacao);
         return protocolo;
     }
 
-    public List<Solicitacao> listarComFiltros(Prioridade p, Categoria c, String bairro) {
+    public List<Solicitacao> listarComFiltros(Prioridade prioridade, Categoria categoria, String bairro) {
         List<Solicitacao> filtradas = new ArrayList<>();
-        for (Solicitacao s : solicitacoes.values()) {
-            boolean batePrioridade = (p == null || s.getPrioridade() == p);
-            boolean bateCategoria = (c == null || s.getCategoria() == c);
-            boolean bateBairro = (bairro == null || s.getLocalizacao().equalsIgnoreCase(bairro));
+        for (Solicitacao solicitacao : solicitacoes.values()) {
+            boolean prioridadeValida = (prioridade == null || solicitacao.getPrioridade() == prioridade);
+            boolean categoriaValida = (categoria == null || solicitacao.getCategoria() == categoria);
+            boolean bairroValidado = (bairro == null || solicitacao.getLocalizacao().equalsIgnoreCase(bairro));
 
-            if (batePrioridade && bateCategoria && bateBairro) {
-                filtradas.add(s);
+            if (prioridadeValida && categoriaValida && bairroValidado) {
+                filtradas.add(solicitacao);
             }
         }
         return filtradas;

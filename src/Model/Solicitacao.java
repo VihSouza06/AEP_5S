@@ -28,7 +28,7 @@ public class Solicitacao {
         this.status = Status.ABERTO;
         this.prioridade = Prioridade.MEDIA;
         this.historico.add(new HistoricoSolicitacao
-                (Status.ABERTO, "Sistema", "Solicitação registrada."));
+                (Status.ABERTO, "Usuário", "Solicitação registrada."));
     }
 
     public String getProtocolo() {

@@ -12,7 +12,7 @@ public class CidadaoMenu {
         int opcaoCidadao = -1;
 
         while (opcaoCidadao != 0){
-            System.out.println("\n------ MENU CIDADÃO ------");
+            System.out.println("\n------ PORTAL CIDADÃO ------");
             System.out.println("1. Registrar Nova Solicitação");
             System.out.println("2. Acompanhar por Protocolo");
             System.out.println("0. Voltar");
@@ -51,8 +51,8 @@ public class CidadaoMenu {
 
         try {
             System.out.print("Selecione o número da categoria: ");
-            int catIdx = Integer.parseInt(scanner.nextLine()) - 1;
-            Categoria categoria = categorias[catIdx];
+            int idxCategorias = Integer.parseInt(scanner.nextLine()) - 1;
+            Categoria categoria = categorias[idxCategorias];
 
             System.out.print("Descrição do problema: ");
             String descricao = scanner.nextLine();
@@ -63,7 +63,7 @@ public class CidadaoMenu {
 
             String nome = "Anônimo";
             if (!anonimo) {
-                System.out.print("Seu nome: ");
+                System.out.print("Insira seu nome: ");
                 nome = scanner.nextLine();
             }
 
