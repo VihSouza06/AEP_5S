@@ -76,7 +76,6 @@ public class CidadaoMenu {
         }
     }
 
-    //Perguntar sobre isto
     private static void consultar(Scanner scanner, SolicitacaoService servico) {
         System.out.print("Digite o número do protocolo: ");
             String numProtocolo = scanner.nextLine();

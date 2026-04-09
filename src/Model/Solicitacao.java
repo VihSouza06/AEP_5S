@@ -1,6 +1,7 @@
 package Model;
 
 import Enums.Categoria;
+import Enums.Prioridade;
 import Enums.Status;
 
 import java.util.ArrayList;
@@ -12,6 +13,7 @@ public class Solicitacao {
     private String descricao;
     private String localizacao;
     private Status status;
+    private Prioridade prioridade;
     private Usuario usuario;
     private List<HistoricoSolicitacao> historico = new ArrayList<>();
 
@@ -24,6 +26,7 @@ public class Solicitacao {
         this.localizacao = localizacao;
         this.usuario = usuario;
         this.status = Status.ABERTO;
+        this.prioridade = Prioridade.MEDIA;
         this.historico.add(new HistoricoSolicitacao
                 (Status.ABERTO, "Sistema", "Solicitação registrada."));
     }
@@ -31,11 +34,29 @@ public class Solicitacao {
     public String getProtocolo() {
         return protocolo;
     }
+
     public Status getStatus() {
         return status;
     }
+
     public List<HistoricoSolicitacao> getHistorico() {
         return historico;
+    }
+
+    public Prioridade getPrioridade() {
+        return prioridade;
+    }
+
+    public void setPrioridade(Prioridade p) {
+        this.prioridade = p;
+    }
+
+    public Categoria getCategoria() {
+        return categoria;
+    }
+
+    public String getLocalizacao() {
+        return localizacao;
     }
 
     public void atualizarStatus
@@ -50,8 +71,11 @@ public class Solicitacao {
 
     @Override
     public String toString() {
-        return String.format("Protocolo: %s | Status: %s\nCategoria: %s | Local: %s\nSolicitante: %s\nDescrição: %s",
-                protocolo, status, categoria.getDescricao(), localizacao, usuario.getNome(), descricao);
+        return String.format("Protocolo: %s | Status: %s | Prioridade: %s\n" +
+                        "Categoria: %s | Local: %s\n" +
+                        "Solicitante: %s\nDescrição: %s",
+                protocolo, status, prioridade, categoria.getDescricao(),
+                localizacao, usuario.getNome(), descricao);
     }
 
 }
