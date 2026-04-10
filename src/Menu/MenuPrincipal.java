@@ -12,8 +12,8 @@ public class MenuPrincipal {
 
         while (opcaoMenu != 0) {
             System.out.println("\n------ PROTOCOLA -------");
-            System.out.println("1. Sou Cidadão");
-            System.out.println("2. Sou Gestor");
+            System.out.println("1. Portal Cidadão");
+            System.out.println("2. Portal Gestor");
             System.out.println("0. Sair");
             System.out.print("Escolha uma opção: ");
 
