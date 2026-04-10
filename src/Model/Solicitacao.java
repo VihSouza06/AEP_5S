@@ -11,7 +11,7 @@ public class Solicitacao {
     private String protocolo;
     private Categoria categoria;
     private String descricao;
-    private String localizacao;
+    private String endereco;
     private Status status;
     private Prioridade prioridade;
     private Usuario usuario;
@@ -19,11 +19,11 @@ public class Solicitacao {
 
     public Solicitacao
             (String protocolo, Categoria categoria, String descricao,
-             String localizacao, Usuario usuario) {
+             String endereco, Usuario usuario) {
         this.protocolo = protocolo;
         this.categoria = categoria;
         this.descricao = descricao;
-        this.localizacao = localizacao;
+        this.endereco = endereco;
         this.usuario = usuario;
         this.status = Status.ABERTO;
         this.prioridade = Prioridade.MEDIA;
@@ -55,8 +55,8 @@ public class Solicitacao {
         return categoria;
     }
 
-    public String getLocalizacao() {
-        return localizacao;
+    public String getEndereco() {
+        return endereco;
     }
 
     public void atualizarStatus
@@ -75,7 +75,7 @@ public class Solicitacao {
                         "Categoria: %s | Local: %s\n" +
                         "Solicitante: %s\nDescrição: %s",
                 protocolo, status, prioridade, categoria.getDescricao(),
-                localizacao, usuario.getNome(), descricao);
+                endereco, usuario.getNome(), descricao);
     }
 
 }

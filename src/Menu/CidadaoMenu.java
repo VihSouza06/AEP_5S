@@ -13,7 +13,7 @@ public class CidadaoMenu {
 
         while (opcaoCidadao != 0){
             System.out.println("\n------ PORTAL CIDADÃO ------");
-            System.out.println("1. Registrar Nova Solicitação");
+            System.out.println("1. Registrar Solicitação");
             System.out.println("2. Acompanhar por Protocolo");
             System.out.println("0. Voltar");
             System.out.print("Escolha uma opção: ");

@@ -16,8 +16,8 @@ public class GestorMenu {
 
         while (opcaoGestor != 0) {
             System.out.println("\n------ PORTAL GESTOR ------");
-            System.out.println("1. Listar Todas as Demandas");
-            System.out.println("2. Atualizar Status de Demanda");
+            System.out.println("1. Listar Demandas");
+            System.out.println("2. Atualizar Demanda");
             System.out.println("0. Voltar");
             System.out.print("Escolha uma opção: ");
 
@@ -50,7 +50,7 @@ public class GestorMenu {
         System.out.println("1. Listar Todas as Demandas");
         System.out.println("2. Filtrar por Prioridade (ALTA, MEDIA, BAIXA)");
         System.out.println("3. Filtrar por Categoria");
-        System.out.println("4. Filtrar por Bairro");
+        System.out.println("4. Filtrar por Endereço");
         System.out.print("Escolha: ");
 
         int opcaoListar = Integer.parseInt(scanner.nextLine());
@@ -68,7 +68,7 @@ public class GestorMenu {
                         (null, Categoria.valueOf(scanner.nextLine().toUpperCase()), null);
                 break;
             case 4:
-                System.out.print("Digite o Bairro: ");
+                System.out.print("Digite o Endereço: ");
                 listaDemandas = servico.listarComFiltros
                         (null, null, scanner.nextLine());
                 break;

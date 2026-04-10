@@ -12,21 +12,21 @@ public class SolicitacaoService {
     private Map<String, Solicitacao> solicitacoes = new HashMap<>();
 
     public String criarSolicitacao(Categoria categoria, String descricao,
-                                   String local, Usuario usuario) {
+                                   String endereco, Usuario usuario) {
         String protocolo = UUID.randomUUID().toString().substring(0, 8).toUpperCase();
-        Solicitacao solicitacao = new Solicitacao(protocolo, categoria, descricao, local, usuario);
+        Solicitacao solicitacao = new Solicitacao(protocolo, categoria, descricao, endereco, usuario);
         solicitacoes.put(protocolo, solicitacao);
         return protocolo;
     }
 
-    public List<Solicitacao> listarComFiltros(Prioridade prioridade, Categoria categoria, String bairro) {
+    public List<Solicitacao> listarComFiltros(Prioridade prioridade, Categoria categoria, String endereco) {
         List<Solicitacao> filtradas = new ArrayList<>();
         for (Solicitacao solicitacao : solicitacoes.values()) {
             boolean prioridadeValida = (prioridade == null || solicitacao.getPrioridade() == prioridade);
             boolean categoriaValida = (categoria == null || solicitacao.getCategoria() == categoria);
-            boolean bairroValidado = (bairro == null || solicitacao.getLocalizacao().equalsIgnoreCase(bairro));
+            boolean enderecoValidado = (endereco == null || solicitacao.getEndereco().equalsIgnoreCase(endereco));
 
-            if (prioridadeValida && categoriaValida && bairroValidado) {
+            if (prioridadeValida && categoriaValida && enderecoValidado) {
                 filtradas.add(solicitacao);
             }
         }
